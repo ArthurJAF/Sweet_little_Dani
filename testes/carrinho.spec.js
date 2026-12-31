@@ -62,15 +62,17 @@ test('CA12: ao recarregar, os itens continuam e os dados do cliente não', async
   let carrinho = await abrirCarrinho(page)
   await carrinho.getByLabel('Seu nome').fill('Maria')
   await carrinho.getByRole('radio', { name: 'Entrega' }).check()
+  await carrinho.getByLabel('Endereço de entrega').fill('Rua das Flores, 123')
   await carrinho.getByLabel('Observação').fill('sem amendoim')
 
   // Fechar e abrir de novo não apaga o que foi digitado.
   await page.keyboard.press('Escape')
   carrinho = await abrirCarrinho(page)
   await expect(carrinho.getByLabel('Seu nome')).toHaveValue('Maria')
+  await expect(carrinho.getByLabel('Endereço de entrega')).toHaveValue('Rua das Flores, 123')
 
   const salvo = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))
-  expect(salvo).not.toMatch(/Maria|amendoim|entrega/i)
+  expect(salvo).not.toMatch(/Maria|amendoim|entrega|Flores/i)
 
   await page.reload()
   carrinho = await abrirCarrinho(page)
@@ -80,6 +82,8 @@ test('CA12: ao recarregar, os itens continuam e os dados do cliente não', async
   await expect(carrinho.getByLabel('Observação')).toHaveValue('')
   await expect(carrinho.getByRole('radio', { name: 'Entrega' })).not.toBeChecked()
   await expect(carrinho.getByRole('radio', { name: 'Retirada' })).not.toBeChecked()
+  await carrinho.getByRole('radio', { name: 'Entrega' }).check()
+  await expect(carrinho.getByLabel('Endereço de entrega')).toHaveValue('')
 })
 
 test('CA15: avisa sobre encomenda, data e taxa de entrega', async ({ page }) => {

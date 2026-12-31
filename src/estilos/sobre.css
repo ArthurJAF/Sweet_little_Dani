@@ -74,15 +74,29 @@
   margin: 0;
 }
 
+.palavra,
+.palavra > span {
+  display: inline-block;
+}
+
+/* Corta em cima e embaixo da linha. Dos lados há folga, para não cortar letras. */
+.palavra {
+  clip-path: inset(0 -0.25em);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .sobre-frases span {
-    display: inline-block;
-    animation: frase-entra 0.5s;
+  /* Espera escondida até a frase aparecer na tela. */
+  .sobre-frases:not([data-a-vista]) .palavra > span {
+    transform: translateY(105%);
   }
 
-  @keyframes frase-entra {
+  .sobre-frases[data-a-vista] .palavra > span {
+    animation: palavra-sobe 0.6s calc(var(--ordem) * 45ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  @keyframes palavra-sobe {
     from {
-      opacity: 0;
+      transform: translateY(105%);
     }
   }
 }

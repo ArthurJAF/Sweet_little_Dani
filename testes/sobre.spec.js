@@ -113,6 +113,34 @@ test('CA27: o deck não passa sozinho, e trocar de foto não move o resto', asyn
   }
 })
 
+test('CA33: a cada troca, as palavras sobem em sequência e terminam no lugar', async ({ page }) => {
+  // Quanto cada palavra está abaixo do lugar dela, no mesmo instante.
+  const alturas = () =>
+    frase(page).evaluate((el) =>
+      [...el.querySelectorAll('.palavra')].map(
+        (palavra) =>
+          palavra.firstChild.getBoundingClientRect().top - palavra.getBoundingClientRect().top,
+      ),
+    )
+  const noLugar = async () => (await alturas()).every((altura) => Math.abs(altura) < 0.5)
+  const passar = () =>
+    sobre(page).evaluate(async (el) => {
+      el.querySelector('[aria-label="Próxima foto"]').click()
+      await new Promise((pronto) => setTimeout(pronto, 150))
+    })
+
+  await expect.poll(noLugar).toBe(true)
+  await passar()
+  const subindo = await alturas()
+  expect(subindo.at(-1)).toBeGreaterThan(15)
+  expect(subindo[0]).toBeLessThan(subindo.at(-1))
+  await expect.poll(noLugar).toBe(true)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await passar()
+  expect(await noLugar()).toBe(true)
+})
+
 test('CA21: com movimento reduzido, a foto troca na hora', async ({ page }) => {
   // Lê o deck logo depois do clique, antes do próximo quadro.
   const mudouNaHora = () =>

@@ -29,6 +29,7 @@
   width: var(--logo-menu);
   height: var(--logo-menu);
   border-radius: 50%;
+  text-decoration: none;
   touch-action: manipulation;
 }
 
@@ -74,13 +75,21 @@
   padding: 0.75rem;
   color: var(--tinta);
   font-weight: 600;
-  text-decoration: underline transparent 2px;
-  text-underline-offset: 0.4em;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s;
   touch-action: manipulation;
 }
 
-.menu-links a:hover {
-  text-decoration-color: var(--ouro);
+.menu-links a[aria-current] {
+  background: var(--rosa);
+}
+
+/* No celular, o toque deixaria o link anterior aceso junto com o da seção atual. */
+@media (hover: hover) {
+  .menu-links a:hover {
+    background: var(--rosa);
+  }
 }
 
 .menu-carrinho {

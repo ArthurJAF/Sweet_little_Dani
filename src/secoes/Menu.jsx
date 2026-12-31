@@ -6,6 +6,7 @@ import { useCarrinho } from '../carrinho/CarrinhoContexto.jsx'
 import { quantidadeTotal } from '../carrinho/reducer.js'
 import { buscarFoto } from '../dados/fotos.js'
 import JanelaDoCarrinho from './JanelaDoCarrinho.jsx'
+import { useSecaoAtual } from './useSecaoAtual.js'
 
 // Baixada depois da página. Se o arquivo falhar, o menu segue sem animação.
 const SubidaDoMenu = lazy(() =>
@@ -17,12 +18,14 @@ const links = [
   { destino: '#produtos', texto: 'Produtos' },
   { destino: '#contato', texto: 'Contato' },
 ]
+const destinos = links.map(({ destino }) => destino)
 
 export default function Menu() {
   const menu = useRef(null)
   const { itens } = useCarrinho()
   const [carrinhoAberto, setCarrinhoAberto] = useState(false)
   const [noTopo, setNoTopo] = useState(false)
+  const secaoAtual = useSecaoAtual(destinos)
   const quantidade = quantidadeTotal(itens)
 
   // Sem a animação, a logo do menu só aparece quando a da abertura sai da tela.
@@ -50,7 +53,9 @@ export default function Menu() {
           <ul className="menu-links">
             {links.map(({ destino, texto }) => (
               <li key={destino}>
-                <a href={destino}>{texto}</a>
+                <a href={destino} aria-current={destino === secaoAtual ? 'location' : undefined}>
+                  {texto}
+                </a>
               </li>
             ))}
             <li>
