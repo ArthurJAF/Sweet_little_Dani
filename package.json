@@ -1,0 +1,36 @@
+{
+  "name": "sweet-little-dani",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "playwright test",
+    "fotos": "node scripts/preparar-fotos.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "bootstrap": "^5.3.9",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  }
+}

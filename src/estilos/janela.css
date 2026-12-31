@@ -1,0 +1,73 @@
+/* A página não rola por trás da janela, e o espaço da barra evita um salto. */
+:root {
+  scrollbar-gutter: stable;
+  background: var(--creme);
+}
+
+:root:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:root:has(dialog[open]:not([data-fechando])) {
+  /* O escurecido não cobre o espaço da barra: esta é a mesma cor, já misturada. */
+  background: color-mix(in srgb, var(--tinta) 60%, var(--creme));
+}
+
+.janela {
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  overscroll-behavior: contain;
+  /* Ponto de partida das contas em animacoes/crescimento.js. */
+  transform-origin: 0 0;
+}
+
+.janela::backdrop {
+  background: rgb(29 26 24 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root,
+  .janela::backdrop {
+    transition: background-color 0.3s;
+  }
+
+  @starting-style {
+    .janela[open]::backdrop {
+      background: transparent;
+    }
+  }
+
+  .janela[data-fechando]::backdrop {
+    background: transparent;
+  }
+}
+
+.janela-conteudo {
+  position: relative;
+}
+
+/* Continua à vista quando o conteúdo rola; a margem negativa não ocupa espaço. */
+.janela-fechar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 2;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.75rem 0.75rem -3.5rem auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--tinta);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.janela-fechar:hover {
+  background: var(--rosa);
+}

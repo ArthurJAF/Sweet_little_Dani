@@ -1,0 +1,91 @@
+.doce-aberto {
+  width: min(56rem, 100% - 1.5rem);
+}
+
+.doce-aberto-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36vh;
+  object-fit: cover;
+}
+
+.doce-aberto-texto {
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.doce-aberto-texto h3 {
+  font-size: 1.75rem;
+  text-wrap: balance;
+}
+
+.doce-aberto-texto .preco {
+  margin-block: 1rem;
+  font-size: 1.5rem;
+}
+
+/* Em telas baixas, o preço, os botões e a confirmação ficam sempre à vista. */
+.compra-rodape {
+  position: sticky;
+  bottom: 0;
+  padding-block: 0.5rem;
+  background: var(--creme);
+}
+
+.compra-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.compra-acoes .botao-principal {
+  flex: 1 1 100%;
+}
+
+.compra-acoes .preco {
+  flex: 1;
+  margin: 0;
+}
+
+/* Espaço reservado para o aviso não empurrar o conteúdo. */
+.compra-aviso {
+  min-height: 3rem;
+  margin: 0.75rem 0 0;
+}
+
+@media (min-width: 640px) {
+  /* As fotos têm cerca de 440 px: a largura limitada evita ampliar e borrar. */
+  .doce-aberto .janela-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(20rem, 1fr);
+  }
+
+  /* Divide a célula com o texto, para acompanhar a rolagem até o fim. */
+  .doce-aberto .janela-fechar {
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-self: end;
+    margin: 0.75rem;
+  }
+
+  .doce-aberto-texto {
+    grid-area: 1 / 2;
+  }
+
+  .doce-aberto-foto {
+    grid-area: 1 / 1;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .doce-aberto-texto {
+    padding: clamp(1.5rem, 10vh, 4rem) 2rem 1rem;
+  }
+}
+
+/* Sem este respiro, o rodapé fixo encobre a borda das opções. */
+.doce-aberto .opcoes {
+  margin-bottom: 0.25rem;
+}

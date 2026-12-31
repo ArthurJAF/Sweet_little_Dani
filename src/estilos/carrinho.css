@@ -1,0 +1,195 @@
+.carrinho {
+  width: min(38rem, 100% - 1.5rem);
+  /* Ao focar um campo, ele não fica atrás do rodapé fixo. */
+  scroll-padding-block: 11rem 12rem;
+}
+
+.carrinho-corpo {
+  padding-inline: 1.25rem;
+}
+
+/* O título acompanha a rolagem, para o botão de fechar não cobrir os preços. */
+.carrinho-corpo h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -1.25rem;
+  padding: 1rem 4rem 1rem 1.25rem;
+  background: var(--creme);
+  font-size: 1.75rem;
+}
+
+.carrinho-corpo h2:focus-visible {
+  outline-offset: -3px;
+}
+
+.carrinho-corpo > .botao-principal {
+  margin-bottom: 1.5rem;
+}
+
+.carrinho-linhas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carrinho-linhas li {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: start;
+  padding-block: 1rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.carrinho-linhas img {
+  grid-row: span 2;
+  width: 4rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.carrinho-linhas h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.carrinho-linhas p {
+  margin: 0;
+}
+
+.linha-texto p {
+  color: var(--tinta-suave);
+}
+
+.linha-subtotal {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.linha-acoes {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pedido {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.pedido p,
+.pedido-rodape p {
+  margin: 0;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tinta-suave);
+  border-radius: 0;
+  background: #fff;
+  color: var(--tinta);
+  /* Abaixo de 16 px, o iPhone amplia a página ao tocar no campo. */
+  font-size: 1rem;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.erro {
+  flex-basis: 100%;
+  margin-top: 0.375rem !important;
+  color: var(--erro);
+  font-weight: 600;
+}
+
+/* O total e o botão ficam à vista enquanto a lista rola. */
+.pedido-rodape {
+  position: sticky;
+  bottom: 0;
+  margin-inline: -1.25rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--creme);
+}
+
+.pedido-total {
+  font-size: 1.25rem;
+}
+
+.pedido-taxa {
+  color: var(--tinta-suave);
+}
+
+.pedido-rodape .botao-principal {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.pedido-rodape .pedido-resultado {
+  padding-top: 0.75rem;
+}
+
+.pedido-resultado a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.aviso-removidos {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.aviso-removidos p {
+  margin: 0;
+}
+
+.aviso-removidos .botao-discreto {
+  flex: none;
+  color: inherit;
+}
+
+.aviso-removidos .botao-discreto:focus-visible {
+  outline-color: var(--creme);
+}
+
+/* Celular deitado: não há altura para um rodapé fixo sem cobrir os campos. */
+@media (max-height: 30rem) {
+  .carrinho {
+    scroll-padding-block: 9rem 1rem;
+  }
+
+  .pedido-rodape {
+    position: static;
+  }
+}

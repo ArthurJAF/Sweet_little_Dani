@@ -1,0 +1,58 @@
+.deck {
+  container-type: inline-size;
+  width: 100%;
+  /* O dedo na vertical continua rolando a página. */
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Fora do .deck porque cqw mede o espaço do elemento de cima. */
+.deck-palco {
+  /* Largura da carta da frente. As outras medidas partem dela. */
+  --carta: min(19rem, 50cqw);
+
+  position: relative;
+  height: calc(var(--carta) * 1.42);
+  perspective: calc(var(--carta) * 3.7);
+  /* O ponto de fuga e a perspectiva se repetem em voltaDoDeck.js. */
+  perspective-origin: calc(var(--carta) * 1.13) 45%;
+  transform-style: preserve-3d;
+}
+
+/* Moldura branca, como a do adesivo da logo na abertura. */
+.carta {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--carta) * var(--recuo));
+  width: var(--carta);
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border: 0.5rem solid #fff;
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(50 30 15 / 0.2);
+  /* O lugar na fila e o giro vêm de voltaDoDeck.js. */
+}
+
+.carta img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carta figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.125rem;
+  background: var(--creme);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* De costas, a carta é só o papel branco. */
+.carta[data-verso] > * {
+  opacity: 0;
+}

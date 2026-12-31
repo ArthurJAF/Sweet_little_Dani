@@ -1,0 +1,138 @@
+.produtos {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.produtos h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filtros button {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.125rem;
+  border: 1px solid var(--ouro);
+  border-radius: 999px;
+  background: none;
+  color: var(--tinta);
+  touch-action: manipulation;
+}
+
+.filtros button:hover {
+  background: var(--rosa);
+}
+
+.filtros button[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.doces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .doces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .doces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.doce {
+  position: relative;
+}
+
+.doce p {
+  margin-bottom: 0.25rem;
+}
+
+.doce-foto {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.doce-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.doce h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+}
+
+.doce h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.25em;
+}
+
+.doce h3 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.doce:hover h3 button {
+  text-decoration-color: var(--ouro);
+}
+
+/* O foco contorna o card, que é toda a área clicável. */
+.doce h3 button:focus-visible {
+  outline: none;
+}
+
+.doce h3 button:focus-visible::after {
+  outline: 3px solid var(--ouro-texto);
+  outline-offset: 4px;
+}
+
+.preco {
+  font-weight: 600;
+}
+
+.preco-prefixo {
+  color: var(--tinta-suave);
+  font-weight: 400;
+}
+
+.aviso-sem-venda {
+  width: fit-content;
+  padding: 0.25rem 0.75rem;
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.doce-foto .aviso-sem-venda {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  margin: 0;
+}

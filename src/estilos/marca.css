@@ -1,0 +1,52 @@
+/* Cores da marca, aplicadas por cima do Bootstrap. */
+:root {
+  --creme: #f6f0e6;
+  --creme-logo: #ece5d9;
+  --rosa: #f3d6d3;
+  /* Só para detalhes: não tem contraste para texto sobre creme. */
+  --ouro: #b08a45;
+  /* Versão do ouro que pode ser usada em texto. */
+  --ouro-texto: #7a5a1e;
+  --tinta: #1d1a18;
+  --tinta-suave: #6b5f57;
+  --erro: #a3323a;
+
+  --altura-menu: 4.5rem;
+
+  --bs-body-bg: var(--creme);
+  --bs-body-color: var(--tinta);
+  --bs-secondary-color: var(--tinta-suave);
+  --bs-border-color: #dfd3c2;
+}
+
+/* Precisa ser :root para valer mais que a regra do Bootstrap. */
+:root {
+  scroll-behavior: auto;
+}
+
+/* Seções e botões não param atrás do menu fixo. Não vale para o próprio menu: se
+   valesse, chegar a ele pelo teclado faria a página pular. */
+main :is(section, a, button):not(dialog *) {
+  scroll-margin-top: var(--altura-menu);
+}
+
+/* Os links do menu rolam até a seção, menos para quem pede menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--ouro-texto);
+  outline-offset: 3px;
+}
+
+.marca-exemplo {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--rosa);
+  color: var(--tinta);
+  font-size: 0.875rem;
+}
