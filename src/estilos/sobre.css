@@ -1,0 +1,96 @@
+.sobre {
+  padding-block: clamp(2.5rem, 7vw, 5.5rem);
+  background: var(--rosa);
+  overflow: clip;
+}
+
+.sobre-conteudo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sobre-texto {
+  max-width: 32rem;
+  font-size: 1.125rem;
+}
+
+.sobre-texto h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  text-wrap: balance;
+}
+
+/* Todas as frases ocupam o mesmo lugar. */
+.sobre-frases {
+  display: grid;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.sobre-frases > p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.sobre-frase-reserva {
+  visibility: hidden;
+}
+
+.sobre-controles {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block: 1.25rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sobre-controles button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--tinta);
+  border-radius: 50%;
+  background: none;
+  color: var(--tinta);
+  touch-action: manipulation;
+}
+
+.sobre-controles button:active {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.sobre-controles svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sobre-loja {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sobre-frases span {
+    display: inline-block;
+    animation: frase-entra 0.5s;
+  }
+
+  @keyframes frase-entra {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .sobre-conteudo {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+}

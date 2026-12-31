@@ -1,0 +1,96 @@
+{
+  "bolo-chocolate": [
+    {
+      "largura": 480,
+      "altura": 532
+    },
+    {
+      "largura": 530,
+      "altura": 587
+    }
+  ],
+  "bolo-creme-castanha": [
+    {
+      "largura": 470,
+      "altura": 588
+    }
+  ],
+  "cheesecake-frutas-vermelhas": [
+    {
+      "largura": 436,
+      "altura": 565
+    }
+  ],
+  "cookie-chocolate-branco": [
+    {
+      "largura": 469,
+      "altura": 587
+    }
+  ],
+  "cookie-chocolate-caramelo": [
+    {
+      "largura": 437,
+      "altura": 566
+    }
+  ],
+  "cookie-hersheys": [
+    {
+      "largura": 467,
+      "altura": 586
+    }
+  ],
+  "cookie-mordido": [
+    {
+      "largura": 480,
+      "altura": 600
+    },
+    {
+      "largura": 960,
+      "altura": 1200
+    }
+  ],
+  "cookie-nozes-chocolate": [
+    {
+      "largura": 469,
+      "altura": 587
+    }
+  ],
+  "cupcake-morango": [
+    {
+      "largura": 438,
+      "altura": 566
+    }
+  ],
+  "foto-dani": [
+    {
+      "largura": 480,
+      "altura": 480
+    },
+    {
+      "largura": 960,
+      "altura": 959
+    }
+  ],
+  "logo": [
+    {
+      "largura": 480,
+      "altura": 480
+    },
+    {
+      "largura": 960,
+      "altura": 960
+    }
+  ],
+  "ovo-de-cookie-chocolate": [
+    {
+      "largura": 438,
+      "altura": 565
+    }
+  ],
+  "torta-cookie-recheada": [
+    {
+      "largura": 436,
+      "altura": 567
+    }
+  ]
+}

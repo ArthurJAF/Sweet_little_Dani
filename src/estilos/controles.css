@@ -1,0 +1,65 @@
+/* Botões e escolhas usados em mais de uma parte do site. */
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.opcoes legend {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.opcoes label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--ouro);
+  cursor: pointer;
+}
+
+.opcoes label:has(:checked) {
+  border-color: var(--tinta);
+  background: var(--rosa);
+}
+
+.opcoes input {
+  accent-color: var(--tinta);
+}
+
+.botao-principal {
+  display: inline-block;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--creme);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.botao-principal:hover {
+  color: var(--creme);
+  background: #3a332e;
+}
+
+.botao-discreto {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  touch-action: manipulation;
+}
+
+.botao-discreto:hover {
+  color: var(--tinta);
+}
