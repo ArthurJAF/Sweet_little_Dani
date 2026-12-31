@@ -55,6 +55,11 @@ test('CA22: o carrinho não tem falhas, vazio, com erros ou enviado', async ({ p
 
   await carrinho.getByLabel('Seu nome').fill('Maria')
   await carrinho.getByRole('radio', { name: 'Entrega' }).check()
+  await comprar(carrinho).click()
+  await expect(carrinho.getByText('Digite o endereço de entrega.')).toBeVisible()
+  await expectSemFalhas(page)
+
+  await carrinho.getByLabel('Endereço de entrega').fill('Rua das Flores, 123, Centro')
   const novaAba = page.waitForEvent('popup')
   await comprar(carrinho).click()
   await novaAba

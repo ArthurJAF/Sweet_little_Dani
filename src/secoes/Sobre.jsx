@@ -1,6 +1,6 @@
 import '../estilos/sobre.css'
 
-import { useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 import { cartas } from '../dados/sobre.js'
 import Deck from './Deck.jsx'
@@ -9,6 +9,22 @@ export default function Sobre() {
   // Conta sem dar a volta: depois da última foto, continua subindo.
   const [passo, setPasso] = useState(0)
   const passar = (quantas) => setPasso((atual) => atual + quantas)
+  const frases = useRef(null)
+  const [aVista, setAVista] = useState(false)
+
+  // A frase entra animada quando aparece, e de novo se a pessoa sair e voltar.
+  useEffect(() => {
+    const observador = new IntersectionObserver(
+      ([{ intersectionRatio }]) => {
+        if (intersectionRatio >= 0.6) setAVista(true)
+        else if (intersectionRatio === 0) setAVista(false)
+      },
+      { threshold: [0, 0.6] },
+    )
+    observador.observe(frases.current)
+    return () => observador.disconnect()
+  }, [])
+
   const frente = ((passo % cartas.length) + cartas.length) % cartas.length
 
   return (
@@ -17,10 +33,10 @@ export default function Sobre() {
         <Deck cartas={cartas} passo={passo} aoPassar={passar} />
         <div className="sobre-texto">
           <h2 id="titulo-sobre">Sobre a Dani</h2>
-          <div className="sobre-frases">
+          <div ref={frases} className="sobre-frases" data-a-vista={aVista ? '' : undefined}>
             <p role="status">
               {/* A chave refaz a frase, e com ela a animação de entrada. */}
-              <span key={passo}>{cartas[frente].frase}</span>
+              <FraseRevelada key={passo} frase={cartas[frente].frase} />
             </p>
             {/* Invisíveis: guardam o lugar da frase mais longa, para nada pular. */}
             {cartas.map(({ foto, frase }) => (
@@ -49,6 +65,27 @@ export default function Sobre() {
         </div>
       </div>
     </section>
+  )
+}
+
+/**
+ * As palavras sobem uma depois da outra, por trás de uma linha que as esconde.
+ * O leitor de tela recebe a frase inteira, e não palavra por palavra.
+ */
+function FraseRevelada({ frase }) {
+  return (
+    <>
+      <span className="visually-hidden">{frase}</span>
+      <span aria-hidden="true">
+        {frase.split(' ').map((palavra, ordem) => (
+          <Fragment key={ordem}>
+            <span className="palavra">
+              <span style={{ '--ordem': ordem }}>{palavra}</span>
+            </span>{' '}
+          </Fragment>
+        ))}
+      </span>
+    </>
   )
 }
 

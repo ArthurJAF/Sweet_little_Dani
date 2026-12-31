@@ -236,3 +236,42 @@ test('voltar pelo teclado não esconde um doce atrás do menu', async ({ page })
   const fimDoMenu = await page.getByRole('navigation').evaluate((nav) => nav.getBoundingClientRect().bottom)
   await expect.poll(async () => (await doces.first().boundingBox()).y).toBeGreaterThanOrEqual(fimDoMenu)
 })
+
+const linkAtual = (page) => page.getByRole('navigation').locator('a[aria-current]')
+
+for (const tela of telas) {
+  test(`CA32: em ${tela.width} px, só o link da seção atual fica destacado`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize(tela)
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const menu = page.getByRole('navigation')
+    await expect(linkAtual(page)).toHaveCount(0)
+
+    for (const secao of ['Sobre', 'Produtos', 'Contato', 'Sobre']) {
+      await menu.getByRole('link', { name: secao, exact: true }).click()
+      await expect(linkAtual(page)).toHaveText([secao])
+      await expect(linkAtual(page)).toHaveCSS('background-color', 'rgb(243, 214, 211)')
+    }
+
+    await menu.getByRole('link', { name: /voltar ao início/ }).click()
+    await expect(linkAtual(page)).toHaveCount(0)
+  })
+}
+
+test('CA32: o destaque acompanha a rolagem, sem clicar no menu', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  for (const secao of ['Sobre', 'Produtos', 'Contato']) {
+    const titulo = page.getByRole('heading', { level: 2, name: secao })
+    await titulo.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await expect(linkAtual(page)).toHaveText([secao])
+  }
+})
+
+test('CA32: os links do menu nunca têm sublinhado', async ({ page }) => {
+  await page.goto('/')
+  for (const link of await page.getByRole('navigation').getByRole('link').all()) {
+    await expect(link).toHaveCSS('text-decoration-line', 'none')
+    await link.hover()
+    await expect(link).toHaveCSS('text-decoration-line', 'none')
+  }
+})

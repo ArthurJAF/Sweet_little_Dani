@@ -12,7 +12,7 @@ import { formatarPreco } from '../dados/preco.js'
 import { linkDoWhatsapp, montarMensagem, RECEBIMENTOS, validarPedido } from '../pedido/pedido.js'
 import Janela from './Janela.jsx'
 
-const clienteVazio = { nome: '', recebimento: '', observacao: '' }
+const clienteVazio = { nome: '', recebimento: '', endereco: '', observacao: '' }
 
 export default function JanelaDoCarrinho({ aberta, aoFechar }) {
   // Fica aqui, e não na janela, para fechar e abrir o carrinho não apagar o que
@@ -181,6 +181,27 @@ function Pedido({ linhas, cliente, aoMudarCliente }) {
           ))}
           <Erro id="erro-recebimento" texto={errosVisiveis.recebimento} />
         </fieldset>
+
+        {cliente.recebimento === 'entrega' ? (
+          <div className="campo">
+            <label htmlFor="pedido-endereco">Endereço de entrega</label>
+            <p id="dica-endereco" className="dica">
+              Rua, número, complemento, bairro e cidade
+            </p>
+            <textarea
+              id="pedido-endereco"
+              name="endereco"
+              rows={2}
+              autoComplete="street-address"
+              required
+              value={cliente.endereco}
+              onChange={mudar}
+              aria-invalid={Boolean(errosVisiveis.endereco)}
+              aria-describedby={errosVisiveis.endereco ? 'dica-endereco erro-endereco' : 'dica-endereco'}
+            />
+            <Erro id="erro-endereco" texto={errosVisiveis.endereco} />
+          </div>
+        ) : null}
 
         <div className="campo">
           <label htmlFor="pedido-observacao">Observação (opcional)</label>
